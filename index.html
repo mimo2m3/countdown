@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mein Countdown</title>
+<style>
+   .fraunhofer-streifen {
+    position: fixed;
+    top: 0;
+    right: 0;
+
+    width: 190px;
+    height: 190px;
+
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.fraunhofer-streifen span {
+    position: absolute;
+
+    width: 270px;
+    height: 18px;
+
+    background-color: white;
+
+    transform: rotate(45deg);
+}
+
+.fraunhofer-streifen span:nth-child(1) {
+    top: -55px;
+    right: -75px;
+}
+
+.fraunhofer-streifen span:nth-child(2) {
+    top: -25px;
+    right: -75px;
+}
+
+.fraunhofer-streifen span:nth-child(3) {
+    top: 5px;
+    right: -75px;
+}
+
+
+    body {
+        background-color: #005A43;
+        color: white;
+        font-family: "Frutiger", "Segoe UI", sans-serif;
+        font-weight: 300;
+        text-align: center;
+        margin: 0;
+        min-height: 100vh;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+
+        box-sizing: border-box;
+        padding: 40px 20px;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin: 0 0 50px 0;
+        letter-spacing: 0.2px;
+    }
+
+    #countdown {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        align-items: stretch;
+    }
+.untertitel {
+    margin-top: 35px;
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.9);
+    letter-spacing: 0.2px;
+}
+
+    .zeit-box {
+        background-color: #f4f5f3;
+        color: #333333;
+
+        width: 130px;
+        padding: 26px 14px 18px;
+
+        border-radius: 6px;
+
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+
+        box-shadow:
+            0 8px 20px rgba(0, 0, 0, 0.12),
+            0 2px 5px rgba(0, 0, 0, 0.08);
+
+        box-sizing: border-box;
+    }
+
+    .zeit-box span {
+        font-size: 3.2rem;
+        line-height: 1;
+        font-weight: 700;
+        letter-spacing: -1px;
+    }
+
+    .zeit-box small {
+        margin-top: 12px;
+
+        font-size: 0.72rem;
+        line-height: 1;
+        font-weight: 700;
+
+        color: #6b6b6b;
+        letter-spacing: 1.2px;
+    }
+
+    @media (max-width: 650px) {
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 35px;
+            .stats {
+    gap: 8px;
+    max-width: 100%;
+}
+
+.stat-item {
+    width: 70px;
+}
+
+.stat-button {
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 10px 18px;
+
+    font-family: inherit;
+
+    opacity: 0.85;
+
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+
+.stat-button svg {
+    width: 26px;
+    height: 26px;
+}
+
+.stat-details {
+    width: 140px;
+}
+
+        }
+
+        #countdown {
+            gap: 8px;
+        }
+
+        .zeit-box {
+            width: 82px;
+            padding: 20px 8px 15px;
+        }
+
+        .zeit-box span {
+            font-size: 2rem;
+        }
+
+        .zeit-box small {
+            font-size: 0.58rem;
+            letter-spacing: 0.6px;
+        }
+    }
+.stats {
+    margin-top: 55px;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+
+    gap: 14px;
+    flex-wrap: wrap;
+
+    max-width: 900px;
+
+    padding: 14px 22px;
+
+    background-color: rgba(220, 225, 222, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+
+    box-sizing: border-box;
+    .stats {
+    box-shadow:
+        0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+}
+
+
+
+.stat-item {
+    width: 150px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+
+.stat-button {
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 10px 18px;
+
+    font-family: inherit;
+}
+
+.stat-button svg {
+    width: 30px;
+    height: 30px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    margin-bottom: 10px;
+}
+.stat-button {
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.stat-button:hover {
+    opacity: 0.75;
+    transform: translateY(-2px);
+}
+
+
+
+.stat-details {
+    display: none;
+
+    margin-top: 14px;
+    padding: 18px 20px;
+
+    background-color: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 6px;
+
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+
+    width: 100%;
+    box-sizing: border-box;
+}
+
+
+.stat-details.visible {
+    display: flex;
+}
+
+.stat-details strong {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.stat-details span {
+    font-size: 0.9rem;
+}
+
+.stat-details small {
+    font-size: 0.75rem;
+    opacity: 0.7;
+}
+.abschied {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    animation: abschiedEinblenden 1.5s ease forwards;
+}
+
+.abschied h2 {
+    margin: 0 0 18px 0;
+
+    font-size: 2.4rem;
+    font-weight: 700;
+}
+
+.abschied p {
+    margin: 0 0 18px 0;
+
+    font-size: 1.3rem;
+    font-weight: 300;
+}
+
+.abschied small {
+    font-size: 0.8rem;
+    opacity: 0.65;
+    letter-spacing: 1px;
+}
+
+.abschied span {
+    margin-top: 25px;
+
+    font-size: 1rem;
+    font-weight: 300;
+    opacity: 0.9;
+}
+
+@keyframes abschiedEinblenden {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+</style>
+
+
+
+</head>
+<body>
+    <div class="fraunhofer-streifen" aria-hidden="true">
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+
+
+    <h1>Noch ein bisschen gemeinsame Zeit...</h1>
+
+<div id="countdown">
+
+    <div class="zeit-box">
+        <span id="tage">0</span>
+        <small>TAGE</small>
+    </div>
+
+    <div class="zeit-box">
+        <span id="stunden">0</span>
+        <small>STUNDEN</small>
+    </div>
+
+    <div class="zeit-box">
+        <span id="minuten">0</span>
+        <small>MINUTEN</small>
+    </div>
+
+    <div class="zeit-box">
+        <span id="sekunden">0</span>
+        <small>SEKUNDEN</small>
+    </div>
+
+</div>
+<p class="untertitel">
+    Lasst uns die gemeinsame Zeit noch richtig genießen! ❤️
+</p>
+<div class="stats">
+
+    <!-- Fraunhofer-Zeit -->
+    <div class="stat-item">
+
+        <button class="stat-button" onclick="zeigeStat('familie')">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="17" rx="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+        </button>
+
+        <div id="familie" class="stat-details">
+            <strong>2.405 Tage</strong>
+            <span>Fraunhofer-Familienmitglied</span>
+            <small>01.04.2020 – 31.10.2026</small>
+        </div>
+
+    </div>
+
+
+
+    <!-- E-Mails -->
+    <div class="stat-item">
+
+        <button class="stat-button" onclick="zeigeStat('emails')">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                <polyline points="3,7 12,13 21,7"></polyline>
+            </svg>
+        </button>
+
+<div id="emails" class="stat-details">
+    <strong>≈ 8.000</strong>
+    <span>E-Mails geschrieben</span>
+    <small>und vermutlich mindestens 1.000 davon mit „Kurze Frage:“ begonnen</small>
+</div>
+
+
+    </div>
+
+
+    <!-- Kaffee -->
+    <div class="stat-item">
+
+        <button class="stat-button" onclick="zeigeStat('kaffee')">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 8h13v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8z"></path>
+                <path d="M17 10h2a3 3 0 0 1 0 6h-2"></path>
+                <line x1="7" y1="4" x2="7" y2="2"></line>
+                <line x1="11" y1="4" x2="11" y2="2"></line>
+                <line x1="15" y1="4" x2="15" y2="2"></line>
+            </svg>
+        </button>
+
+ <div id="kaffee" class="stat-details">
+    <strong>1.500+</strong>
+    <span>Tassen Kaffee</span>
+    <small>wissenschaftlich nicht überprüft</small>
+</div>
+
+    </div>
+    <!-- IT-Hilfe -->
+<div class="stat-item">
+
+    <button class="stat-button" onclick="zeigeStat('it')">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="13" rx="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+            <circle cx="12" cy="10" r="2"></circle>
+            <path d="M8 14c1-2 7-2 8 0"></path>
+        </svg>
+    </button>
+
+<div id="it" class="stat-details">
+    <strong>50×</strong>
+    <span>IT um Hilfe gebeten</span>
+    <small>„Ich hab wirklich nichts gemacht.“</small>
+</div>
+
+
+</div>
+
+
+<!-- Meetings, die eine E-Mail hätten sein können -->
+<div class="stat-item">
+
+    <button class="stat-button" onclick="zeigeStat('emailMeeting')">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="17" rx="2"></rect>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+            <polyline points="7,14 12,17 17,14"></polyline>
+        </svg>
+    </button>
+
+<div id="emailMeeting" class="stat-details">
+    <strong>≈ 700</strong>
+    <span>Meetings, die auch eine E-Mail hätten sein können</span>
+    <small>diese Statistik ist selbstverständlich wissenschaftlich fundiert</small>
+</div>
+
+
+</div>
+
+
+<!-- Schöne Erinnerungen -->
+<div class="stat-item">
+
+    <button class="stat-button" onclick="zeigeStat('erinnerungen')">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.8 8.7c0 5.2-8.8 10.3-8.8 10.3S3.2 13.9 3.2 8.7A4.7 4.7 0 0 1 8 4c1.7 0 3.2.9 4 2.2C12.8 4.9 14.3 4 16 4a4.7 4.7 0 0 1 4.8 4.7z"></path>
+        </svg>
+    </button>
+
+<div id="erinnerungen" class="stat-details">
+    <strong>∞</strong>
+    <span>schöne Erinnerungen</span>
+    <small>und dafür bin ich dankbar</small>
+</div>
+
+</div>
+
+
+</div>
+
+</div>
+
+
+</div>
+
+
+<script>
+    const zielDatum = new Date("2026-10-12T18:00:00");
+
+    function countdown() {
+        const jetzt = new Date();
+        const unterschied = zielDatum - jetzt;
+
+if (unterschied <= 0) {
+    document.getElementById("countdown").innerHTML = `
+        <div class="abschied">
+            <h2>Und plötzlich ist es soweit …</h2>
+            <p>Danke für die gemeinsame Zeit. ❤️</p>
+            <small>12. Oktober 2026 · 18:00 Uhr</small>
+            <span>Ich werde euch vermissen.</span>
+        </div>
+    `;
+
+    return;
+}
+
+
+
+        const tage = Math.floor(unterschied / (1000 * 60 * 60 * 24));
+        const stunden = Math.floor(
+            (unterschied / (1000 * 60 * 60)) % 24
+        );
+        const minuten = Math.floor(
+            (unterschied / (1000 * 60)) % 60
+        );
+        const sekunden = Math.floor(
+            (unterschied / 1000) % 60
+        );
+
+        document.getElementById("tage").textContent = tage;
+        document.getElementById("stunden").textContent = stunden;
+        document.getElementById("minuten").textContent = minuten;
+        document.getElementById("sekunden").textContent = sekunden;
+    }
+
+    countdown();
+setInterval(countdown, 1000);
+
+function zeigeStat(id) {
+    const element = document.getElementById(id);
+
+    document.querySelectorAll(".stat-details").forEach(function(stat) {
+        if (stat !== element) {
+            stat.classList.remove("visible");
+        }
+    });
+
+    element.classList.toggle("visible");
+}
+
+
+
+</script>
+
+
+</body>
+</html>
